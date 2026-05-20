@@ -9,6 +9,7 @@ import {
     CalendarDays,
     ExternalLink,
     GitBranch,
+    KeyRound,
     Lightbulb,
     LogOut,
     Puzzle,
@@ -204,6 +205,7 @@ export default function AppSidebar() {
     const isPlanningActive = pathname.startsWith("/planning");
     const isIdeasActive = pathname.startsWith("/ideas");
     const isMiamsActive = pathname.startsWith("/miams");
+    const isBadgesActive = pathname.startsWith("/badges");
     const isGalakiActive = pathname.startsWith("/games/galaki");
     const isCodeNamesActive = pathname.startsWith("/games/code-names");
     const isSettingsActive = pathname.startsWith("/settings");
@@ -446,6 +448,24 @@ export default function AppSidebar() {
                                 </span>
                                 <span className="text-xs font-medium text-slate-400 group-data-[collapsible=icon]:hidden">
                                     R
+                                </span>
+                            </Link>
+
+                            <Link
+                                to="/badges"
+                                search={{}}
+                                aria-current={isBadgesActive ? "page" : undefined}
+                                className={cn(
+                                    navItemBase,
+                                    isBadgesActive && "bg-slate-800/50 text-white",
+                                    "group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2",
+                                )}
+                                title="Réservation de badge"
+                                data-snowfall="ignore"
+                            >
+                                <KeyRound className="h-4 w-4 group-data-[collapsible=icon]:h-5 group-data-[collapsible=icon]:w-5" />
+                                <span className="flex-1 group-data-[collapsible=icon]:hidden">
+                                    Badge
                                 </span>
                             </Link>
 

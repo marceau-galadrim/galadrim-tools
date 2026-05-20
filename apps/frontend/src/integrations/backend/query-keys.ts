@@ -8,6 +8,11 @@ export const queryKeys = {
     roomReservations: (officeId: number | null, dayIso: string) =>
         ["roomReservations", officeId, dayIso] as const,
 
+    // Badges
+    badges: () => ["badges"] as const,
+    badgeReservations: (opts: { badgeId?: number; mine?: boolean } = {}) =>
+        ["badgeReservations", opts] as const,
+
     // Miams (restaurants)
     restaurants: () => ["restaurants"] as const,
     tags: () => ["tags"] as const,

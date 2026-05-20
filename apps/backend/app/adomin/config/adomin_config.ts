@@ -1,4 +1,5 @@
 import type { AdominConfig } from "#adomin/adomin_config.types";
+import { BADGES_FOLDER } from "./badge_folder.js";
 import { ROOMS_FOLDER } from "./room_folder.js";
 
 /**
@@ -19,5 +20,5 @@ import { ROOMS_FOLDER } from "./room_folder.js";
 
 export const ADOMIN_CONFIG: AdominConfig = {
     title: "Your Backoffice Title",
-    views: [ROOMS_FOLDER],
+    views: [ROOMS_FOLDER, BADGES_FOLDER],
 };

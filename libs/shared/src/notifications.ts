@@ -5,6 +5,7 @@ export const NOTIFICATIONS = {
     SENT_BY_ADMIN: 0b100,
     NEW_REVIEW: 0b1000,
     NEW_IDEA_COMMENT: 0b10000,
+    BADGE_REMINDER: 0b100000,
 } as const;
 
 export type NotificationName = keyof typeof NOTIFICATIONS;
@@ -32,4 +33,5 @@ export const DEFAULT_NOTIFICATION_SETTINGS = generateNotificationsSettings([
     "NEW_IDEA",
     "NEW_RESTAURANT",
     "SENT_BY_ADMIN",
+    "BADGE_REMINDER",
 ]);

@@ -1,5 +1,6 @@
 export * from "./api_types";
 export * from "./assert";
+export * from "./badges";
 export * from "./code_names";
 export * from "./idea";
 export * from "./notifications";

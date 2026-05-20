@@ -35,6 +35,7 @@ import "./routes/file_uploads.js";
 
 import AdminController from "#controllers/admin/AdminController";
 import AuthController from "#controllers/auth/auth_controller";
+import BadgeReservationsController from "#controllers/badge_reservations/badge_reservations_controller";
 import BreakActivitiesController from "#controllers/break_activities/BreakActivitiesController";
 import BreakTimesController from "#controllers/break_times/BreakTimesController";
 import BreakVotesController from "#controllers/break_votes/BreakVotesController";
@@ -112,6 +113,13 @@ router
 
         router.resource("/offices/:officeId/reservations", RoomReservationsController).apiOnly();
         router.get("/availableRooms", [RoomReservationsController, "availableRooms"]);
+
+        router.get("/badges", [BadgeReservationsController, "badges"]);
+        router.get("/badgeReservations", [BadgeReservationsController, "index"]);
+        router.post("/badgeReservations", [BadgeReservationsController, "store"]);
+        router.post("/badgeReservations/:id/pickup", [BadgeReservationsController, "markPickedUp"]);
+        router.post("/badgeReservations/:id/return", [BadgeReservationsController, "markReturned"]);
+        router.post("/badgeReservations/:id/cancel", [BadgeReservationsController, "cancel"]);
     })
     .use(middleware.auth({ guards: ["web", "api"] }));
 

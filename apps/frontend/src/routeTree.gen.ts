@@ -18,6 +18,7 @@ import { Route as MiamsRouteImport } from './routes/miams'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as IdeasRouteImport } from './routes/ideas'
 import { Route as GetOtpRouteImport } from './routes/getOtp'
+import { Route as BadgesRouteImport } from './routes/badges'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GamesGalakiRouteImport } from './routes/games.galaki'
@@ -72,6 +73,11 @@ const GetOtpRoute = GetOtpRouteImport.update({
   path: '/getOtp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BadgesRoute = BadgesRouteImport.update({
+  id: '/badges',
+  path: '/badges',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -116,6 +122,7 @@ const ScamWinnerOmgRoute = ScamWinnerOmgRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/badges': typeof BadgesRoute
   '/getOtp': typeof GetOtpRoute
   '/ideas': typeof IdeasRoute
   '/login': typeof LoginRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/badges': typeof BadgesRoute
   '/getOtp': typeof GetOtpRoute
   '/ideas': typeof IdeasRoute
   '/login': typeof LoginRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/badges': typeof BadgesRoute
   '/getOtp': typeof GetOtpRoute
   '/ideas': typeof IdeasRoute
   '/login': typeof LoginRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/badges'
     | '/getOtp'
     | '/ideas'
     | '/login'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/badges'
     | '/getOtp'
     | '/ideas'
     | '/login'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/badges'
     | '/getOtp'
     | '/ideas'
     | '/login'
@@ -234,6 +246,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  BadgesRoute: typeof BadgesRoute
   GetOtpRoute: typeof GetOtpRoute
   IdeasRoute: typeof IdeasRoute
   LoginRoute: typeof LoginRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GetOtpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/badges': {
+      id: '/badges'
+      path: '/badges'
+      fullPath: '/badges'
+      preLoaderRoute: typeof BadgesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -389,6 +409,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  BadgesRoute: BadgesRoute,
   GetOtpRoute: GetOtpRoute,
   IdeasRoute: IdeasRoute,
   LoginRoute: LoginRoute,

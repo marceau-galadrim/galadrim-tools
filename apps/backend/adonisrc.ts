@@ -42,6 +42,7 @@ export default defineConfig({
         () => import("@adonisjs/session/session_provider"),
         () => import("@adonisjs/static/static_provider"),
         () => import("@adonisjs/core/providers/edge_provider"),
+        () => import("#providers/scheduler_provider"),
     ],
 
     /*
