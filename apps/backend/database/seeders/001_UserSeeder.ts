@@ -17,6 +17,22 @@ export default class UserSeeder extends BaseSeeder {
                 rights: RIGHTS.DEFAULT,
             },
             {
+                id: 10,
+                username: "Marceau",
+                email: "marceau.galadrim+galatools@gmail.com",
+                imageUrl: "https://forest.galadrim.fr/img/users/default.png",
+                password: "Password123!",
+                rights: RIGHTS.DEFAULT,
+            },
+            {
+                id: 12,
+                username: "Marceau",
+                email: "marceau.galadrim+manager@gmail.com",
+                imageUrl: "https://forest.galadrim.fr/img/users/default.png",
+                password: "Password123!",
+                rights: RIGHTS.DEFAULT,
+            },
+            {
                 id: 2,
                 username: "miam",
                 email: "miam@miam.fr",
